@@ -1,0 +1,33 @@
+:root {
+  --black: rgba(0, 0, 0, 1);
+  --white: rgba(255, 255, 255, 1);
+  --forest: rgba(30, 34, 27, 0.15);
+  --water: rgba(210, 231, 234, 1);
+  --bordercountry: rgba(234, 214, 216, 1);
+  --waterpoint: rgba(152, 166, 169, 1);
+  --country: rgba(107, 122, 133, 1);
+  --water-point-font-family: "Inter", Helvetica;
+  --water-point-font-weight: 400;
+  --water-point-font-size: 4.800000190734863px;
+  --water-point-letter-spacing: 0px;
+  --water-point-line-height: normal;
+  --water-point-font-style: normal;
+  --country-font-family: "Inter", Helvetica;
+  --country-font-weight: 400;
+  --country-font-size: 11px;
+  --country-letter-spacing: 0px;
+  --country-line-height: normal;
+  --country-font-style: normal;
+  --regular-type-16-font-family: "Helvetica", Helvetica;
+  --regular-type-16-font-weight: 500;
+  --regular-type-16-font-size: 16px;
+  --regular-type-16-letter-spacing: 0px;
+  --regular-type-16-line-height: 120.00000476837158%;
+  --regular-type-16-font-style: normal;
+  --primitives-size-height-x-lg: 40px;
+  --primitives-size-radius-sm: 4px;
+  --primitives-color-neutral-white: rgba(255, 255, 255, 1);
+  --primitives-size-height-xx-lg: 52px;
+  --collection-2-color-text-neutral: var(--primitives-color-neutral-white);
+  --collection-2-size-height-form-element-height: var(--primitives-size-height-xx-lg);
+}

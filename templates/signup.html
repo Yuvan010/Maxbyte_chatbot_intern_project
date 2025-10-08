@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="/static/style1.css">
+    <link rel="stylesheet" href="/static/globals1.css">
+    <link rel="stylesheet" href="/static/styleguide1.css">
+</head>
+<body>
+    <div class="maxbot-login">
+        <div class="div">
+            <div class="group">
+                <img class="img" src="/static/group-9661.svg" /> <img class="image" src="/static/image-19.svg" />
+              </div>
+            <div class="group-2">
+                <div class="title">
+                    
+                </div>
+                <form action="{{ url_for('signupcheck')}}" method="post">
+                    <input class="text-box-1" type="text" name="newusername" placeholder="Username" required><br>
+                    <input class="text-box-2" type="password" name="newpassword" placeholder="Password" required><br>
+                    <input class="text-box-3" type="text" name="dbusername" placeholder="Database Username" required><br>
+                    <input class="text-box-4" type="password" name="dbpassword" placeholder="Database Password" required><br>
+                    <input class="text-box-5" type="text" name="dbhost" placeholder="Database Host" required><br>
+                    <input class="text-box-6" type="text" name="dbname" placeholder="Database Name" required><br>
+                    <button class="button-1" type="submit">
+                        <span class="text-wrapper-6">Sign Up</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

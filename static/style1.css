@@ -1,0 +1,396 @@
+.maxbot-login {
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  width: 100%;
+}
+
+.maxbot-login .div {
+  background-color: #ffffff;
+  width: 1440px;
+  height: 840px;
+  position: relative;
+}
+
+.maxbot-login .group {
+  position: absolute;
+  width: 220px;
+  height: 56px;
+  top: 121px;
+  left: 610px;
+}
+
+.maxbot-login .img {
+  position: absolute;
+  width: 90px;
+  height: 60px;
+  top: -4px;
+  left: 0;
+}
+
+.maxbot-login .image {
+  position: absolute;
+  width: 120px;
+  height: 39px;
+  top: 8px;
+  left: 100px;
+}
+
+.maxbot-login .line {
+  position: absolute;
+  width: 609px;
+  height: 1px;
+  top: 268px;
+  left: 416px;
+  object-fit: cover;
+}
+
+.maxbot-login .group-2 {
+  position: absolute;
+  width: 352px;
+  height: 326px;
+  top: 299px;
+  left: 544px;
+}
+
+.maxbot-login .title {
+  position: absolute;
+  width: 352px;
+  height: 62px;
+  top: 0;
+  left: 0;
+}
+
+.maxbot-login .text-wrapper {
+  position: absolute;
+  height: 47px;
+  top: 7px;
+  left: 30px;
+  font-family: "Poppins", Helvetica;
+  font-weight: 400;
+  color: var(--collection-2-color-text-title);
+  font-size: 39px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 46.8px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-wrapper-1 {
+  position: absolute;
+  height: 47px;
+  top: -200px;
+  left: 60px;
+  font-family: "Poppins", Helvetica;
+  font-weight: 400;
+  color: var(--collection-2-color-text-title);
+  font-size: 39px;
+  letter-spacing: 0;
+  line-height: 46.8px;
+  white-space: nowrap;
+}
+
+.maxbot-login .button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 130px;
+  position: absolute;
+  top: 242px;
+  left: 0;
+  border-radius: var(--primitives-size-radius-sm);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgb(19.5, 42.41, 97) 0%, rgb(40, 87, 199) 100%);
+}
+
+.maxbot-login .button-1 {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 130px;
+  position: absolute;
+  top: 302px;
+  left: 0;
+  border-radius: var(--primitives-size-radius-sm);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgb(19.5, 42.41, 97) 0%, rgb(40, 87, 199) 100%);
+}
+
+.maxbot-login .text-wrapper-2 {
+  font-weight: 400;
+  color: var(--collection-2-color-text-neutral);
+  text-align: center;
+  position: relative;
+  width: fit-content;
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-box {
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  padding: 13px 16px;
+  position: absolute;
+  top: 91px;
+  left: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: var(--collection-2-color-border-light);
+  background: none;
+  font-weight: 300;
+  color: var(--collection-2-color-text-placeholder);
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-box-1 {
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  padding: 13px 16px;
+  position: absolute;
+  top: -100px;
+  left: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: var(--collection-2-color-border-light);
+  background: none;
+  font-weight: 300;
+  color: var(--collection-2-color-text-placeholder);
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-box-2 {
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  padding: 13px 16px;
+  position: absolute;
+  top: -40px;
+  left: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: var(--collection-2-color-border-light);
+  background: none;
+  font-weight: 300;
+  color: var(--collection-2-color-text-placeholder);
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-box-3 {
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  padding: 13px 16px;
+  position: absolute;
+  top: 20px;
+  left: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: var(--collection-2-color-border-light);
+  background: none;
+  font-weight: 300;
+  color: var(--collection-2-color-text-placeholder);
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-box-4 {
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  padding: 13px 16px;
+  position: absolute;
+  top: 80px;
+  left: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: var(--collection-2-color-border-light);
+  background: none;
+  font-weight: 300;
+  color: var(--collection-2-color-text-placeholder);
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-box-5 {
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  padding: 13px 16px;
+  position: absolute;
+  top: 140px;
+  left: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: var(--collection-2-color-border-light);
+  background: none;
+  font-weight: 300;
+  color: var(--collection-2-color-text-placeholder);
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-box-6 {
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  padding: 13px 16px;
+  position: absolute;
+  top: 200px;
+  left: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: var(--collection-2-color-border-light);
+  background: none;
+  font-weight: 300;
+  color: var(--collection-2-color-text-placeholder);
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .continue-wrapper {
+  display: flex;
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  position: absolute;
+  top: 163px;
+  left: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: var(--collection-2-color-border-light);
+}
+
+.maxbot-login .continue {
+  font-weight: 300;
+  color: var(--collection-2-color-text-placeholder);
+  position: relative;
+  width: fit-content;
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .signup {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: absolute;
+  top: 310px;
+  left: 68px;
+}
+
+.maxbot-login .text-wrapper-3 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Poppins", Helvetica;
+  font-weight: 400;
+  color: var(--collection-2-color-text-primary);
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 15.6px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-button {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  width: 45px;
+  height: 16px;
+}
+
+.maxbot-login .text-wrapper-4 {
+  position: absolute;
+  height: 16px;
+  top: -1px;
+  left: -3px;
+  font-family: "Poppins", Helvetica;
+  font-weight: 500;
+  color: #2551b9;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 15.6px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-wrapper-6 {
+  font-weight: 400;
+  color: var(--collection-2-color-text-neutral);
+  text-align: center;
+  position: relative;
+  width: fit-content;
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.maxbot-login .text-box-9 {
+  width: 352px;
+  height: var(--collection-2-size-height-form-element-height);
+  padding: 13px 16px;
+  position: absolute;
+  top: 160px;
+  left: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: var(--collection-2-color-border-light);
+  background: none;
+  font-weight: 300;
+  color: var(--collection-2-color-text-placeholder);
+  font-family: "Poppins", Helvetica;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}

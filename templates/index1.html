@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/static/style1.css" />
+    <link rel="stylesheet" href="/static/styleguide1.css" />
+    <link rel="stylesheet" href="/static/globals1.css" />
+  </head>
+  <body>
+    <div class="maxbot-login">
+      <div class="div">
+        <div class="group">
+          <img class="img" src="/static/group-9661.svg" /> <img class="image" src="/static/image-19.svg" />
+        </div>
+        <img class="line" src="/static/line-341.svg" />
+        <div class="group-2">
+          <div class="title"><div class="text-wrapper">Welcome back</div></div>
+          <form method="POST" action="{{ url_for('user_check')}}">
+          <button class="button"><div class="text-wrapper-2">Continue</div></button>
+          
+          <input class="text-box" name="username" id="username" placeholder="Username" type="text" />
+          <input class="text-box-9" name="password" id="password" placeholder="password" type="text" /><div class="continue"></div>
+        
+        </form>
+        
+          <div class="signup">
+            <div class="text-wrapper-3">Don’t have an account?</div>
+            <a href="http://127.0.0.1:5000/signup">
+              <button class="text-button">
+                  <div class="text-wrapper-4">Sign up</div>
+              </button>
+          </a>
+          
+            <br><br>
+            {% if msg %}
+            <p style="color: red;">{{ msg }}</p>
+        {% endif %}
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

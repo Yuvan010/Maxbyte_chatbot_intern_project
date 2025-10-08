@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/static/globals2.css" />
+    <link rel="stylesheet" href="/static/styleguide2.css" />
+    <link rel="stylesheet" href="/static/style2.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      .chat-title {
+        display: block;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+
+      #chatTitles {
+        margin-top: 40px; /* Adds space above the first chat title */
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="maxbot">
+      <div class="div">
+        <div class="overlap">
+          <p class="text-wrapper-0">History</p>
+          
+          <div class="text-wrapper-1" id="chatTitles">
+          </div>
+          
+          
+           
+          <!-- Chat Titles Container -->
+        
+          <img class="img" src="static/group-9661.svg" />
+          <div class="overlap-group-wrapper">
+            <button id="newChat" class="overlap-group">
+              <img class="prime-plus" src="static/prime-plus.svg" />
+              <div class="text-wrapper-3">New Chat</div>
+            </button>
+          </div>
+        </div>
+        
+        <img class="line-2" src="static/line-5.svg" />
+        
+        <div class="user-profile">
+          <img class="group-15" src="/static/user-img.jfif" />
+          <div class="overlap-4">
+            <div class="image-button">
+              <div class="avatar-user"></div>
+              
+              <div class="continue-with-google">{{username}}</div>
+              
+            </div>
+            
+            <img class="icon-options" src="static/icon-options.svg" />
+          </div>
+        </div>
+        <div class="image-new">
+          <img class="image" src="static/image-19.svg" />
+        </div>
+      </div>
+      <div class="group-8">
+        <img class="group-9" src="static/group-9661-1.svg" /> <img class="image" src="static/image-19.svg" />
+      </div>
+
+
+      <form id="messageArea">
+        <div class="group-7">
+          <div class="overlap-5">
+            <button type="submit" id="send" class="send-button">
+              <img class="carbon-send" src="static/carbon-send.svg" alt="Send" />
+            </button>
+            <input type="text" id="text" class="chat-input" autocomplete="off" placeholder="Write message" />
+          </div>
+        </div>
+      </form>
+
+    
+    </div>
+    <script>
+      $(document).ready(function() {
+        // Function to load chat titles from the database
+        function loadChatTitles() {
+          $.get('/chat_titles', function(data) {
+            $('#chatTitles').empty();
+            data.forEach(function(chat) {
+              $('#chatTitles').append(`
+        <div class="chat-title" data-chat-id="${chat.id}">
+           <img src="/static/bitcoin-icons-message-outline-4.svg" alt="Chat Icon" class="chat-icon" >
+          ${chat.title}
+        </div>
+      `);
+            });
+          });
+        }
+        // Load chat titles on page load
+        loadChatTitles();
+            
+        // Handle new chat creation
+        $('#newChat').click(function() {
+          const chatName = prompt('Enter a name for the new chat:');
+          if (chatName) {
+            $.ajax({
+              url: '/new_chat',
+              type: 'POST',
+              contentType: 'application/json',
+              data: JSON.stringify({ name: chatName }),
+              success: function(data) {
+                loadChatTitles(); // Reload chat titles after creating a new chat
+              },
+              error: function() {
+                alert('Failed to create a new chat.');
+              }
+            });
+          }
+        });
+                    
+        // Handle chat title click to load chat history
+        $(document).on('click', '.chat-title', function() {
+  const chatId = $(this).data('chat-id');
+  sessionStorage.setItem('chat_id', chatId); // Update the session storage with the selected chat ID
+  $.get('/chat_history', { chat_id: chatId }, function(data) {
+    // Append chat history to the message area
+    $('#messageArea').find('.chat-history').remove(); // Ensure old messages are removed if needed
+    const chatHistory = $('<div class="chat-history"></div>');
+    const pngPathPattern = /temp_chart([1-9]?[0-9]{1,2}|1000)\.png/i;
+
+    data.forEach(function(message) {
+      const messageClass = message.is_user ? 'user-message' : 'bot-message';
+      let messageHtml;
+                      
+      if (!message.is_user && pngPathPattern.test(message.text)) {
+        // If the bot message is an image path, display the image
+        messageHtml = `<div class="${messageClass} image-message"><img src="/static/exports/charts/${message.text}" alt="Image" style="max-width: 100%; height: 500px; width: 900px;"></div>`;
+      } else {
+        // Otherwise, display the text message
+        messageHtml = `<div class="${messageClass}">${message.text}</div>`;
+      }
+
+      chatHistory.append(messageHtml);
+    });
+
+    $('#messageArea').append(chatHistory);
+  });
+});
+
+// Handle message form submission
+$('#messageArea').submit(function(event) {
+
+  event.preventDefault(); // Prevent default form submission
+
+  const messageText = $('#text').val();
+  const chatId = sessionStorage.getItem('chat_id');
+
+  if (messageText && chatId) {
+    // Append the user message immediately
+    const userMessageHtml = `<div class="user-message">${messageText}</div>`;
+    $('.chat-history').append(userMessageHtml);
+    function scrollToBottom() {
+        var container = document.getElementById('messageArea');
+        container.scrollTop = container.scrollHeight;
+    }
+    scrollToBottom();
+    // Clear the input field
+    $('#text').val('');
+
+    // Send the message to the server to get the bot response
+    $.ajax({
+      url: '/get',
+      type: 'POST',
+      data: { msg: messageText, chat_id: chatId },
+      success: function(response) {
+        const pngPathPattern = /temp_chart([1-9]?[0-9]{1,2}|1000)\.png/i;
+        let botMessageHtml;
+
+        if (pngPathPattern.test(response)) {
+          // If the response is a PNG path, display the image
+          botMessageHtml = `<div class="bot-message image-message"><img src="/static/exports/charts/${response}" alt="Image" style="max-width: 100%; height: 500px; width: 900px;"></div>`;
+        } else {
+          // Otherwise, display the text message
+          botMessageHtml = `<div class="bot-message">${response}</div>`;
+        }
+
+        $('.chat-history').append(botMessageHtml);
+
+        function scrollToBottom() {
+        var container = document.getElementById('messageArea');
+        container.scrollTop = container.scrollHeight;
+    }
+    scrollToBottom();
+      },
+      error: function() {
+        alert('Failed to send message.');
+      }
+    });
+  }
+});
+
+      });
+    </script>
+    
+  </body>
+</html>
